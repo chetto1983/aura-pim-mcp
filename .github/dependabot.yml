@@ -1,0 +1,51 @@
+# Dependabot for the Aura PIM fork. Forks get no Dependabot runs until the owner
+# enables them (Insights -> Dependency graph -> Dependabot, done 2026-11-30), and
+# version updates also need this file. Weekly, one grouped PR per ecosystem for
+# minor/patch; majors stay individual so a .NET or MCP SDK major is reviewed alone.
+version: 2
+updates:
+  # NuGet: every project under src/ (PackageReference versions live in each csproj).
+  - package-ecosystem: nuget
+    directories:
+      - "/src/*"
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "build(deps)"
+    groups:
+      nuget-minor-patch:
+        patterns: ["*"]
+        update-types:
+          - minor
+          - patch
+
+  # The .NET SDK and ASP.NET runtime images in the Dockerfile. A .NET major moves
+  # the target framework too, so it is left to a hand-made PR.
+  - package-ecosystem: docker
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 2
+    commit-message:
+      prefix: "build(deps)"
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 2
+    commit-message:
+      prefix: "build(ci)"
+    groups:
+      actions-minor-patch:
+        patterns: ["*"]
+        update-types:
+          - minor
+          - patch
