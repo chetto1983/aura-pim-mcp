@@ -23,7 +23,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Setup .NET
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v6
         with:
           # 10.0.404 (2026-11-10) never finishes `dotnet test` here: the suite stalls partway and no
           # further test reports, on every subset tried. 10.0.403 runs it in under 30 s, also against
