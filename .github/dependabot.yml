@@ -14,6 +14,15 @@ updates:
     open-pull-requests-limit: 5
     commit-message:
       prefix: "build(deps)"
+    # The Microsoft.Extensions.* and Microsoft.AspNetCore.* majors follow the .NET
+    # version: 11.x targets .NET 11, and in a .NET 10 build it forces NU1605
+    # downgrades on its siblings (2026-11-30, PRs #9 and #12). They move with the
+    # target framework, by hand, like the SDK image below.
+    ignore:
+      - dependency-name: "Microsoft.Extensions.*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "Microsoft.AspNetCore.*"
+        update-types: ["version-update:semver-major"]
     groups:
       nuget-minor-patch:
         patterns: ["*"]
