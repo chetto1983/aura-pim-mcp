@@ -424,9 +424,25 @@ file says the fork does not have, this file wins.
     (2026-12-09).
     - From `fb94213` (#146): `send_email` logs how many recipients there are, never their addresses or the
       subject, and `create_event` never logs the title; the Google, Microsoft 365 and Outlook.com senders no
-      longer log the recipients. The rest of #146 isolates upstream's owners, whose account ids can be
-      reused by another owner; here every account id carries its tenant (`TenantIdentity.AccountId`), so
-      a provider cache keyed by account id is already one tenant's.
+      longer log the recipients.
+    - Left from #146, and why:
+      - **Per-owner caches and stored tokens.** Upstream clears them because another owner can reuse an
+        account id. Here every account id carries its tenant (`TenantIdentity.AccountId`), so a provider
+        cache or a stored token keyed by account id belongs to one tenant. The IMAP pool already reopens
+        on a change of settings (change 11).
+      - **Account removal and pending sign-ins.** Upstream cancels pending Google and device-code
+        sign-ins and drops the in-memory MSAL client. Here a sign-in that lands after its account was
+        deleted can only reach an account id of the same tenant.
+      - **Per-owner attachment quota.** `InMemoryAttachmentStore` still has one 100 MiB total
+        (`AttachmentStoreOptions`) shared by every tenant. One tenant can fill it for at most the 15-minute
+        TTL, and nothing is disclosed.
+      - **The rest.** MCP keys, connected apps, the Blazor pages and the CLI are code the fork does not have.
+    - Left, and still present here:
+      - From `4226b13` (#129): a disabled account is still used by the tools and the mail fan-outs.
+        Aura's cockpit never disables an account.
+      - From `7f39f32` (#134): Google `create_event`/`update_event` set no `sendUpdates`, so Google's
+        default `none` applies and attendees are not emailed. Changing that turns event writes into sends,
+        which is Aura's call.
 
 ## Build / run (sidecar)
 
