@@ -35,8 +35,9 @@ public sealed class CreateEventTool(
         // Strip CDATA wrappers if present (LLMs sometimes wrap content in XML CDATA)
         body = StripCdataWrapper(body);
         
-        logger.LogInformation("Creating event: subject={Subject}, start={Start}, end={End}, isAllDay={IsAllDay}, accountId={AccountId}",
-            subject, start, end, allDay, accountId);
+        // The event title is personal data, so it is not logged.
+        logger.LogInformation("Creating event: start={Start}, end={End}, isAllDay={IsAllDay}, accountId={AccountId}",
+            start, end, allDay, accountId);
 
         if (allDay)
             (start, end) = AllDayRange.Normalize(start, end);

@@ -73,8 +73,10 @@ public sealed class SendEmailTool(
 
         var toJoined = string.Join(", ", to);
 
-        logger.LogInformation("Sending email: to={To}, subject={Subject}, accountId={AccountId}",
-            toJoined, subject, accountId);
+        // Recipient addresses and the subject line are personal data, so the log records only
+        // how many recipients there are.
+        logger.LogInformation("Sending email: recipients={RecipientCount}, accountId={AccountId}",
+            to.Count, accountId);
 
         var account = await ToolGuard.RequireAccountAsync(
             accountRegistry, accountId, Models.AccountPermission.EmailSend);
@@ -94,7 +96,7 @@ public sealed class SendEmailTool(
                 accountUsed = account.Id
             };
 
-            logger.LogInformation("Sent email from account {AccountId} to {To}", account.Id, toJoined);
+            logger.LogInformation("Sent email from account {AccountId} to {RecipientCount} recipient(s)", account.Id, to.Count);
 
             return JsonSerializer.Serialize(result, new JsonSerializerOptions
             {

@@ -418,6 +418,16 @@ file says the fork does not have, this file wins.
     aliases share it; a delete with no Trash anywhere is refused and the mail stays. Tested on Dovecot
     (SPECIAL-USE) and GreenMail (none, `.` separator).
 
+15. **Upstream fixes ported ahead of a sync.** Upstream is reviewed beyond the last merge, which stays 1.9.0:
+    2.0.0 renamed the project to Adjutant (`src/Adjutant.*`), so its later commits do not merge or cherry-pick
+    onto `src/CalendarMcp.*`, and the hunks that apply here are ported by hand. Reviewed through `fb94213`
+    (2026-12-09).
+    - From `fb94213` (#146): `send_email` logs how many recipients there are, never their addresses or the
+      subject, and `create_event` never logs the title; the Google, Microsoft 365 and Outlook.com senders no
+      longer log the recipients. The rest of #146 isolates upstream's owners, whose account ids can be
+      reused by another owner; here every account id carries its tenant (`TenantIdentity.AccountId`), so
+      a provider cache keyed by account id is already one tenant's.
+
 ## Build / run (sidecar)
 
 ```bash

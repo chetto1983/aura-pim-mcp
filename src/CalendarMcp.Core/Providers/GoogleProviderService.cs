@@ -514,7 +514,7 @@ public partial class GoogleProviderService : IGoogleProviderService
 
             var result = await service.Users.Messages.Send(gmailMessage, "me").ExecuteAsync(cancellationToken);
 
-            _logger.LogInformation("Email sent successfully from Google account {AccountId} to {To}", accountId, to);
+            _logger.LogInformation("Email sent successfully from Google account {AccountId}", accountId);
             return result.Id;
         }
         catch (Exception ex)

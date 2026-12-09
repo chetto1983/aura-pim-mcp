@@ -473,7 +473,7 @@ public partial class M365ProviderService : IM365ProviderService
                 SaveToSentItems = true
             }, cancellationToken: cancellationToken);
 
-            _logger.LogInformation("Email sent successfully from M365 account {AccountId} to {To}", accountId, to);
+            _logger.LogInformation("Email sent successfully from M365 account {AccountId}", accountId);
 
             // SendMail doesn't return a message ID, so we return a confirmation
             return $"sent-{DateTime.UtcNow:yyyyMMddHHmmss}";
