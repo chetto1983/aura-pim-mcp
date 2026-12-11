@@ -1,4 +1,5 @@
 using CalendarMcp.Core.Configuration;
+using CalendarMcp.Core.Services;
 using CalendarMcp.Core.Tenancy;
 using CalendarMcp.Core.Tools;
 using CalendarMcp.HttpServer.Admin;
@@ -105,6 +106,9 @@ public class Program
         // Background sweeper for the attachment store (uploads land here only
         // in HTTP mode, so eviction is HTTP-side too).
         builder.Services.AddHostedService<AttachmentEvictionService>();
+
+        // Moves the accounts into Gofer when CalendarMcp:GoferImport is configured.
+        builder.Services.AddHostedService<GoferImport>();
 
         // OpenAPI
         builder.Services.AddOpenApi();

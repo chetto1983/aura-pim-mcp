@@ -34,6 +34,20 @@ public class CalendarMcpConfiguration
     /// redirect URI of its own.
     /// </summary>
     public string GoogleOAuthRelayUrl { get; set; } = "https://chetto1983-aura-connect.pages.dev/google/callback/";
+
+    /// <summary>Where the accounts move to when Gofer replaces this server (see <see cref="Services.GoferImport"/>).</summary>
+    public GoferImportConfiguration GoferImport { get; set; } = new();
+}
+
+/// <summary>
+/// Gofer's base URL (e.g. "http://aura-gofer:8090/MailClient") and its instance secret. The import runs only when
+/// both are set: CALENDAR_MCP_CalendarMcp__GoferImport__Url and CALENDAR_MCP_CalendarMcp__GoferImport__Secret.
+/// </summary>
+public class GoferImportConfiguration
+{
+    public string? Url { get; set; }
+
+    public string? Secret { get; set; }
 }
 
 /// <summary>
